@@ -134,7 +134,7 @@
           ]
         },
         "signature": {
-          "description": "Signature of the verbalization.",
+          "description": "Signature of the verbalization. If omitted, \"d...d\" (n-times the character 'd') is used, where n is the number of placeholders in the verbalization pattern (i.e. the biggest i for which \"?i\" occurs in the pattern or 1 if the pattern contains no \"?i\").",
           "type": "string",
           "examples": [
             "dd",
@@ -153,7 +153,6 @@
         "id",
         "verbalization_pattern",
         "gf_type",
-        "signature",
         "subject"
       ]
     },
