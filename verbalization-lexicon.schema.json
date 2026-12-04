@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://mathhub.info/verbalization-lexicon.schema.json",
+  "title": "Verbalization Lexicon",
+  "description": "A MAGMa-compatible lexicon of verbalizations of (mathematical) concepts",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "description": "Meta data.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "A unique name of the lexicon.",
+          "type": "string",
+          "examples": [
+            "my_lexicon"
+          ]
+        },
+        "date": {
+          "description": "Creation/publication date of the lexicon (in the ISO 8601 format).",
+          "type": "string",
+          "examples": [
+            "2026-11-27"
+          ]
+        },
+        "version": {
+          "description": "Version of the lexicon.",
+          "type": "string",
+          "examples": [
+            "2.0.1"
+          ]
+        },
+        "source": {
+          "description": "Source file(s) the lexicon was generated from.",
+          "type": "string",
+          "examples": [
+            "$NAPROCHE_HOME/math/examples/cantor.ftl"
+          ]
+        },
+        "language": {
+          "description": "ISO 639 code of the default language of the entries of the \"words\" and \"verbalization\" arrays. If omitted, \"en\" is used.",
+          "type": "string",
+          "examples": [
+            "en",
+            "de",
+            "fr"
+          ]
+        },
+        "dependencies": {
+          "description": "\"meta/names\" entries of lexica this lexicon depends on.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "examples": [
+              "my_base_lexicon"
+            ]
+          }
+        }
+      },
+      "required": [
+        "name",
+        "language"
+      ]
+    },
+    "words": {
+      "description": "Words that occur in the verbalizations in this lexicon. Does not include prepositions.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gf_id": {
+            "description": "A GF identifier of the word of the form \"<id>:<type>\", where \"<id>\" is a non-empty string consisting of latin letters and underscores, and \"<type>\" is a GF type from the MAGMa grammar.",
+            "type": "string",
+            "examples": [
+              "divisible:A",
+              "divide:V",
+              "divisor:N"
+            ]
+          },
+          "gf_definition": {
+            "description": "A GF term of type \"<type>\" (cf. \"words/gf_id\") that defines the word.",
+            "type": "string",
+            "examples": [
+              "mkAdj \"divisible\"",
+              "mkVerb \"divide\"",
+              "mkNoun \"divisor\""
+            ]
+          },
+          "language": {
+            "description": "ISO 639 code of the language of the word. If omitted, \"meta/language\" is used.",
+            "type": "string",
+            "examples": [
+              "en",
+              "de",
+              "fr"
+            ]
+          }
+        },
+        "required": [
+          "gf_id",
+          "gf_definition"
+        ]
+      }
+    },
+    "verbalizations": {
+      "description": "Verbalizations of (mathematical) concepts.",
+      "type": "array",
+      "items": {
+        "id": {
+          "description": "ID of the verbalization.",
+          "type": "string",
+          "examples": [
+            "divisible_by",
+            "divides",
+            "divisor_of"
+          ]
+        },
+        "verbalization_pattern": {
+          "description": "Verbalization pattern.",
+          "type": "string",
+          "examples": [
+            "divisible:A by ?2",
+            "divide:V ?2",
+            "divisor:N of ?2"
+          ]
+        },
+        "gf_type": {
+          "description": "GF type of the expressions that match \"verbalization_pattern\".",
+          "type": "string",
+          "examples": [
+            "A",
+            "V",
+            "N"
+          ]
+        },
+        "signature": {
+          "description": "Signature of the verbalization.",
+          "type": "string",
+          "examples": [
+            "dd",
+            "cd"
+          ]
+        },
+        "subject": {
+          "description": "Main argument of the verbalization",
+          "type": "number",
+          "examples": [
+            1
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "verbalization_pattern",
+        "gf_type",
+        "signature",
+        "subject"
+      ]
+    },
+    "symbols": {
+      "description": "Symbols that represent (mathematical) concepts.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "ID of the symbol",
+            "type": "string",
+            "examples": [
+              "https://mathhub/info?a=smglom/algebra&p=mod&m=divisor&s=divisor"
+            ]
+          },
+          "verbalizations": {
+            "description": "IDs of verbalizations of the symbol. Each entry must match a \"verbalizations/id\" entriy in this lexicon or in one of its dependencies.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "examples": [
+                "divisible_by",
+                "divides",
+                "divisor_of"
+              ]
+            }
+          },
+          "language": {
+            "description": "ISO 639 code of the language of the verbalization. If omitted, \"meta/language\" is used.",
+            "type": "string",
+            "examples": [
+              "en",
+              "de",
+              "fr"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "verbalizations"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "words",
+    "verbalizations",
+    "symbols"
+  ]
+}
