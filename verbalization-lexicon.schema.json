@@ -66,8 +66,7 @@
         }
       },
       "required": [
-        "name",
-        "language"
+        "name"
       ]
     },
     "words": {
@@ -208,7 +207,6 @@
   },
   "required": [
     "meta",
-    "words",
     "verbalizations",
     "symbols"
   ]
