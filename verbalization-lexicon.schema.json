@@ -17,7 +17,7 @@
           ]
         },
         "date": {
-          "description": "Creation/publication date of the lexicon (in the ISO 8601 format).",
+          "description": "Creation/publication date of the lexicon (in the extended ISO 8601 format, i.e. of the form yyyy-mm-dd).",
           "type": "string",
           "examples": [
             "2026-11-27"
