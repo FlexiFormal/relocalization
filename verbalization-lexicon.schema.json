@@ -38,12 +38,12 @@
           ]
         },
         "language": {
-          "description": "ISO 639 code of the default language of the entries of the \"words\" and \"verbalization\" arrays. If omitted, \"en\" is used.",
+          "description": "ISO 639:2023 Set 3 code of the default language of the entries of the \"words\" and \"verbalization\" arrays. If omitted, \"eng\" is used.",
           "type": "string",
           "examples": [
-            "en",
-            "de",
-            "fr"
+            "eng",
+            "deu",
+            "fra"
           ]
         },
         "dependencies": {
@@ -94,12 +94,12 @@
             ]
           },
           "language": {
-            "description": "ISO 639 code of the language of the word. If omitted, \"meta/language\" is used.",
+            "description": "ISO 639:2023 Set 3 code of the language of the word. If omitted, \"meta/language\" is used.",
             "type": "string",
             "examples": [
-              "en",
-              "de",
-              "fr"
+              "eng",
+              "deu",
+              "fra"
             ]
           }
         },
@@ -189,12 +189,12 @@
             }
           },
           "language": {
-            "description": "ISO 639 code of the language of the verbalization. If omitted, \"meta/language\" is used.",
+            "description": "ISO 639:2023 Set 3 code of the language of the verbalization. If omitted, \"meta/language\" is used.",
             "type": "string",
             "examples": [
-              "en",
-              "de",
-              "fr"
+              "eng",
+              "deu",
+              "fra"
             ]
           }
         },
