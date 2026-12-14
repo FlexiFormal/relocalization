@@ -76,7 +76,7 @@
         "type": "object",
         "properties": {
           "gf_id": {
-            "description": "A GF identifier of the word of the form \"<id>:<type>\", where \"<id>\" is a non-empty string consisting of latin letters and underscores, and \"<type>\" is a GF type from the MAGMa grammar.",
+            "description": "A GF identifier of the word. It should (but does not necessarily have to) be of the form \"<lemma>:<type>\", where \"<lemma>\" is the morphological lemma of the word (i.e. its canonical form) and \"<type>\" its GF type.",
             "type": "string",
             "examples": [
               "divisible:A",
