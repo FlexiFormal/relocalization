@@ -73,7 +73,7 @@ class SymbolJson(BaseModel):
     model_config = ConfigDict(strict=True)
 
     id: str
-    verbalization: list[str]
+    verbalizations: list[str]
     language: str | None = None
 
 
