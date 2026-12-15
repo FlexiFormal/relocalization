@@ -30,9 +30,9 @@ class LexiconJson(BaseModel):
         return self.model_dump_json(indent=2)
 
     meta: MetaJson
-    words: list[WordJson] | None
-    verbalizations: list[VerbalizationJson] | None
-    symbols: list[SymbolJson] | None
+    words: list[WordJson] | None = None
+    verbalizations: list[VerbalizationJson] | None = None
+    symbols: list[SymbolJson] | None = None
 
 class MetaJson(BaseModel):
     """The `meta` entry of a verbalization lexicon in the JSON format."""
@@ -40,12 +40,12 @@ class MetaJson(BaseModel):
     model_config = ConfigDict(strict=True)
 
     name: str
-    date: str | None
-    version: str | None
-    source: str | None
-    language: str | None
-    dependencies: list[str] | None
-    grammar: str | None
+    date: str | None = None
+    version: str | None = None
+    source: str | None = None
+    language: str | None = None
+    dependencies: list[str] | None = None
+    grammar: str | None = None
 
 class WordJson(BaseModel):
     """An element of the `words` list of a verbalization lexicon in the JSON format."""
@@ -54,7 +54,7 @@ class WordJson(BaseModel):
 
     gf_id: str
     gf_definition: str
-    language: str | None
+    language: str | None = None
 
 class VerbalizationJson(BaseModel):
     """An element of the `verbalizations` list of a verbalization lexicon in the JSON format."""
@@ -64,7 +64,7 @@ class VerbalizationJson(BaseModel):
     id: str
     verbalization_pattern: str
     gf_type: str
-    signature: str | None
+    signature: str | None = None
     subject: int
 
 class SymbolJson(BaseModel):
@@ -74,7 +74,7 @@ class SymbolJson(BaseModel):
 
     id: str
     verbalization: list[str]
-    language: str | None
+    language: str | None = None
 
 
 # Import and Export
@@ -171,3 +171,6 @@ def _test() -> None:
         print('Test successful')
     else:
         print('Test failed')
+
+lexicon = read_lexicon_json('../testfiles/naproche/cantor.lexicon.json')
+print(lexicon)
