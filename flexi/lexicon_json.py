@@ -172,5 +172,3 @@ def _test() -> None:
     else:
         print('Test failed')
 
-lexicon = read_lexicon_json('../testfiles/naproche/cantor.lexicon.json')
-print(lexicon)
