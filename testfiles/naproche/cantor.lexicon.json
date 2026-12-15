@@ -58,99 +58,99 @@
   "verbalizations": [
     {
       "id": "the_empty_set",
-      "pattern": "empty:A set:N",
-      "type": "DefN",
+      "verbalization_pattern": "empty:A set:N",
+      "gf_type": "DefN",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "the_intersection_of",
-      "pattern": "intersection:N of ?2",
-      "type": "DefN2",
+      "verbalization_pattern": "intersection:N of ?2",
+      "gf_type": "DefN2",
       "signature": "dc2",
       "subject": 1
     },
     {
       "id": "the_union_of",
-      "pattern": "union:N of ?2",
-      "type": "DefN2",
+      "verbalization_pattern": "union:N of ?2",
+      "gf_type": "DefN2",
       "signature": "dc2",
       "subject": 1
     },
     {
       "id": "the_set_difference_of",
-      "pattern": "set:N difference:N of ?2",
-      "type": "DefN",
+      "verbalization_pattern": "set:N difference:N of ?2",
+      "gf_type": "DefN",
       "signature": "dc2",
       "subject": 1
     },
     {
       "id": "a_family",
-      "pattern": "family:N",
-      "type": "N",
+      "verbalization_pattern": "family:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_disjoint_family",
-      "pattern": "disjoint:A family:N",
-      "type": "N",
+      "verbalization_pattern": "disjoint:A family:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_function_of",
-      "pattern": "function:N of ?2",
-      "type": "N2",
+      "verbalization_pattern": "function:N of ?2",
+      "gf_type": "N2",
       "signature": "dd",
       "subject": 1
     },
     {
       "id": "a_function_from_onto",
-      "pattern": "function:N from ?2 onto ?3",
-      "type": "N3",
+      "verbalization_pattern": "function:N from ?2 onto ?3",
+      "gf_type": "N3",
       "signature": "ddd",
       "subject": 1
     },
     {
       "id": "the_value_of_under",
-      "pattern": "value:N of ?2 under ?3",
-      "type": "DefN3",
+      "verbalization_pattern": "value:N of ?2 under ?3",
+      "gf_type": "DefN3",
       "signature": "ddd",
       "subject": 1
     },
     {
       "id": "a_subclass_of",
-      "pattern": "subclass:N of ?2",
-      "type": "N2",
+      "verbalization_pattern": "subclass:N of ?2",
+      "gf_type": "N2",
       "signature": "dd",
       "subject": 1
     },
     {
       "id": "a_subset_of",
-      "pattern": "subset:N of ?2",
-      "type": "N2",
+      "verbalization_pattern": "subset:N of ?2",
+      "gf_type": "N2",
       "signature": "dd",
       "subject": 1
     },
     {
       "id": "is_disjoint_from",
-      "pattern": "disjoint:A from ?2",
-      "type": "A2",
+      "verbalization_pattern": "disjoint:A from ?2",
+      "gf_type": "A2",
       "signature": "dd",
       "subject": 1
     },
     {
       "id": "do_map_to",
-      "pattern": "map:V ?2 to ?3",
-      "type": "V3",
+      "verbalization_pattern": "map:V ?2 to ?3",
+      "gf_type": "V3",
       "signature": "ddd",
       "subject": 1
     },
     {
       "id": "do_surject_onto",
-      "pattern": "surject:V onto ?2",
-      "type": "V2",
+      "verbalization_pattern": "surject:V onto ?2",
+      "gf_type": "V2",
       "signature": "dd",
       "subject": 1
     }

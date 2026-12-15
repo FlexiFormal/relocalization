@@ -44,64 +44,64 @@
   "verbalizations": [
     {
       "id": "a_mathematical_object",
-      "pattern": "mathematical:A object:N",
-      "type": "N",
+      "verbalization_pattern": "mathematical:A object:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_object",
-      "pattern": "object:N",
-      "type": "N",
+      "verbalization_pattern": "object:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_element",
-      "pattern": "element:N",
-      "type": "N",
+      "verbalization_pattern": "element:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_class",
-      "pattern": "class:N",
-      "type": "N",
+      "verbalization_pattern": "class:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_collection",
-      "pattern": "collection:N",
-      "type": "N",
+      "verbalization_pattern": "collection:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_set",
-      "pattern": "set:N",
-      "type": "N",
+      "verbalization_pattern": "set:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_map",
-      "pattern": "map:N",
-      "type": "N",
+      "verbalization_pattern": "map:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_function",
-      "pattern": "function:N",
-      "type": "N",
+      "verbalization_pattern": "function:N",
+      "gf_type": "N",
       "signature": "d",
       "subject": 1
     },
     {
       "id": "a_element_of",
-      "pattern": "element:N of ?2",
-      "type": "N",
+      "verbalization_pattern": "element:N of ?2",
+      "gf_type": "N",
       "signature": "dd",
       "subject": 1
     }

@@ -18,8 +18,8 @@
   "verbalizations": [
     {
       "id": "is_countable",
-      "pattern": "countable:A",
-      "type": "A",
+      "verbalization_pattern": "countable:A",
+      "gf_type": "A",
       "signature": "d",
       "subject": 1
     }
