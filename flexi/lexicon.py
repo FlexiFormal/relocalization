@@ -120,7 +120,7 @@ class VerbalizationRecord:
         constr, magma_typ = MAGMA_MAPPING[typ]
 
         return VerbalizationRecord(
-            spec_str=spec_str,
+            spec_str=re.sub(r' #\d+', lambda m: m.group(0).replace('#', '?'), spec_str),
             argument_order=tuple(argument_order),
             subject_argument=subject_argument,
             typ=magma_typ,
