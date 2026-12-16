@@ -27,7 +27,7 @@ class LexiconJson(BaseModel):
 
     def serialize(self) -> str:
         """Serialize a `LexiconJson` object as a JSON string."""
-        return self.model_dump_json(indent=2)
+        return self.model_dump_json(indent=2,exclude_none=True)
 
     meta: MetaJson
     words: list[WordJson] | None = None
