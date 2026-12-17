@@ -163,7 +163,15 @@ class Lexicon:
         self.words: dict[str, WordRecord] = {}
         # verbalizations by gf id
         self.verbalizations: dict[str, VerbalizationRecord] = {}
+
+        # A verbalization-to-symbols mapping.
+        # key: a verbalization ID.
+        # value: a list of `SymbolVerbRecord`s whose `verb_id` entries are equal to key.
         self.verb_to_symbol: dict[str, list[SymbolVerbRecord]] = {}
+
+        # A symbol-to-verbalizations mapping.
+        # key: a symbol ID.
+        # value: a list of `SymbolVerbRecord`s whose `symbol` entries are equal to key.
         self.symbol_to_verb: dict[str, list[SymbolVerbRecord]] = {}
 
     def iter_symb_verb_records(self) -> Iterable[SymbolVerbRecord]:
