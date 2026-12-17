@@ -2,8 +2,6 @@
   "meta": {
     "name": "cantor",
     "date": "2026-11-18",
-    "version": null,
-    "source": null,
     "language": "eng",
     "dependencies": [
       "naproche_prelude"
