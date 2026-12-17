@@ -9,6 +9,7 @@ from lxml import etree
 from lxml.etree import _Element
 
 from flexi.parsing.magma import MAGMA_PATH
+from flexi.lexicon_json import LexiconJson, MetaJson, WordJson, VerbalizationJson, SymbolVerbalizationJson, SymbolJson
 
 
 MAGMA_MAPPING: dict[str, tuple[str, str]] = {
@@ -18,6 +19,9 @@ MAGMA_MAPPING: dict[str, tuple[str, str]] = {
     'V': ('mkVP', 'Predicate'), 'V2': ('mkVP', 'Predicate2'), 'V3': ('mkVP', 'Predicate3'),
 }
 
+# The "inverse" of `MAGMA_MAPPING`: Every entry of the form `key: (_, val)` in
+# `MAGMA_MAPPING` becomes an entry `val: key` in `INVERSE_MAGMA_MAPPING`.
+INVERSE_MAGMA_MAPPING: dict[str, str] = {val: key for key, (_, val) in MAGMA_MAPPING.items()}
 
 class BadSpec(Exception):
     pass
@@ -286,6 +290,67 @@ class Lexicon:
                 fp.write(f'    \'{vr.gf_id}\' = {vr.gf_lin};\n')
             fp.write('}\n')
 
+    def to_json(self) -> LexiconJson:
+        """Convert a `Lexicon` object to a `LexiconJson` object."""
+
+        # Build the `meta` entry
+        meta = MetaJson(
+            name = self.name,
+            date = None,
+            version = None,
+            source = None,
+            language = self.lang.lower(),
+            dependencies = None,
+            grammar = None,
+        )
+
+        # Build the `words` list
+        words = []
+        for _, word in self.words.items():
+            word_json = WordJson(
+                gf_id = word.gf_id,
+                gf_definition = word.gf_def,
+                language = None
+            )
+            words.append(word_json)
+
+        # Build `verbalizations` list
+        verbalizations = []
+        for _, verbalization in self.verbalizations.items():
+            verbalization_json = VerbalizationJson(
+                id = verbalization.gf_id,
+                verbalization_pattern = verbalization.spec_str,
+                gf_type = INVERSE_MAGMA_MAPPING[verbalization.typ],
+                subject = verbalization.subject_argument if isinstance(verbalization.subject_argument, int) else 1,
+            )
+            verbalizations.append(verbalization_json)
+
+        # Build `symbols` list
+        symbols = []
+        for symbol_id, svr_list in self.symbol_to_verb.items():
+            verbalizations_json = []
+
+            for svr in svr_list:
+                verbalization_json = SymbolVerbalizationJson(
+                    id = svr.verb_id,
+                    signature = svr.distributivity,
+                    language = None
+                )
+                verbalizations_json.append(verbalization_json)
+
+            symbol_json = SymbolJson(
+                id = symbol_id,
+                verbalizations = verbalizations_json,
+            )
+            symbols.append(symbol_json)
+
+        # Build and return the lexicon
+        return LexiconJson(
+            meta = meta,
+            words = words,
+            verbalizations = verbalizations,
+            symbols = symbols
+        )
 
 def compile_json_lexica(
         lexica: list[Path],
