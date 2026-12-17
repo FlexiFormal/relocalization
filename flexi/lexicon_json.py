@@ -64,7 +64,6 @@ class VerbalizationJson(BaseModel):
     id: str
     verbalization_pattern: str
     gf_type: str
-    signature: str | None = None
     subject: int
 
 class SymbolJson(BaseModel):
@@ -73,7 +72,15 @@ class SymbolJson(BaseModel):
     model_config = ConfigDict(strict=True)
 
     id: str
-    verbalizations: list[str]
+    verbalizations: list[SymbolVerbalizationJson]
+
+class SymbolVerbalizationJson(BaseModel):
+    """An element of the `symbols/verbalizations` list of a verbalization lexicon in the JSON format."""
+
+    model_config = ConfigDict(strict=True)
+
+    id: str
+    signature: str | None = None
     language: str | None = None
 
 
@@ -116,50 +123,54 @@ def _test() -> None:
             'source': '$NAPROCHE_HOME/math/examples/cantor.ftl',
             'language': 'eng',
             'dependencies': ['naproche_core'],
-            'grammar': 'Forthel',
+            'grammar': 'Forthel'
         },
         'words': [
             {
                 'gf_id': 'surjection:N',
                 'gf_definition': 'mkN "surjection"',
-                'language': 'eng',
+                'language': 'eng'
             },
             {
                 'gf_id': 'powerset:N',
                 'gf_definition': 'mkN "powerset"',
-                'language': 'eng',
-            },
+                'language': 'eng'
+            }
         ],
         'verbalizations': [
             {
                 'id': 'surjection_from_to',
                 'verbalization_pattern': 'surjection:N from ?2 to ?3',
                 'gf_type': 'N',
-                'signature': 'ddd',
-                'subject': 1,
+                'subject': 1
             },
             {
                 'id': 'powerset_of',
                 'verbalization_pattern': 'powerset:N of ?2',
                 'gf_type': 'DefN',
-                'signature': 'dd',
-                'subject': 1,
+                'subject': 1
             }
         ],
         'symbols': [
             {
                 'id': 'aSurjectionFromTo',
                 'verbalization': [
-                    'surjection_from_to',
-                ],
-                'language': 'eng',
+                    {
+                        'id': 'surjection_from_to',
+                        'signature': 'ddd',
+                        'language': 'eng'
+                    }
+                ]
             },
             {
                 'id': 'thePowersetOf',
                 'verbalization': [
-                    'powerset_of',
-                ],
-                'language': 'eng',
+                    {
+                        'id': 'powerset_of',
+                        'signature': 'dd',
+                        'language': 'eng'
+                    }
+                ]
             }
         ]
     })

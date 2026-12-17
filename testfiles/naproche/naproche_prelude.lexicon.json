@@ -70,98 +70,84 @@
       "id": "the_domain_of",
       "verbalization_pattern": "domain:N of ?2",
       "gf_type": "DefN2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "the_ordered_pair_of",
       "verbalization_pattern": "ordered:A pair:N of ?2",
       "gf_type": "DefN2",
-      "signature": "dc2",
       "subject": 1
     },
     {
       "id": "is_defined_on",
       "verbalization_pattern": "defined:A on ?2",
       "gf_type": "A2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "a_member_of",
       "verbalization_pattern": "member:N of ?2",
       "gf_type": "N2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "do_belong_to",
       "verbalization_pattern": "belong:V to ?2",
       "gf_type": "V2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "do_contain",
       "verbalization_pattern": "contain:V ?1",
       "gf_type": "V2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "do_lie_in",
       "verbalization_pattern": "lie:V in ?2",
       "gf_type": "V2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "is_equal_to",
       "verbalization_pattern": "equal:A to ?2",
       "gf_type": "A2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "is_equal",
       "verbalization_pattern": "equal:A",
       "gf_type": "A",
-      "signature": "c",
       "subject": 1
     },
     {
       "id": "do_agree_with",
       "verbalization_pattern": "agree:V with ?2",
       "gf_type": "V2",
-      "signature": "dd",
       "subject": 1
     },
     {
       "id": "do_agree",
       "verbalization_pattern": "agree:V",
       "gf_type": "V",
-      "signature": "c",
       "subject": 1
     },
     {
       "id": "is_distinct",
       "verbalization_pattern": "distinct:A",
       "gf_type": "A",
-      "signature": "c",
       "subject": 1
     },
     {
       "id": "the_value_of_at",
       "verbalization_pattern": "value:N of ?2 at ?3",
       "gf_type": "DefN3",
-      "signature": "ddd",
       "subject": 1
     },
     {
       "id": "is_inductively_less_than",
       "verbalization_pattern": "inductively:Adj less:A than ?2",
       "gf_type": "A2",
-      "signature": "dd",
       "subject": 1
     }
   ],
@@ -169,55 +155,97 @@
     {
       "id": "Dom(.)",
       "verbalizations": [
-        "the_domain_of"
+        {
+          "id": "the_domain_of",
+          "signature": "dd"
+        }
       ]
     },
     {
       "id": "(.,.)",
       "verbalizations": [
-        "the_ordered_pair_of"
+        {
+          "id": "the_ordered_pair_of",
+          "signature": "dc2"
+        }
       ]
     },
     {
       "id": "isDefinedOn(.,.)",
       "verbalizations": [
-        "is_defined_on"
+        {
+          "id": "is_defined_on",
+          "signature": "dd"
+        }
       ]
     },
     {
       "id": "aElementOf(.)",
       "verbalizations": [
-        "a_member_of",
-        "do_belong_to",
-        "do_contain",
-        "do_lie_in"
+        {
+          "id": "a_member_of",
+          "signature": "dd"
+        },
+        {
+          "id": "do_belong_to",
+          "signature": "dd"
+        },
+        {
+          "id": "do_contain",
+          "signature": "dd"
+        },
+        {
+          "id": "do_lie_in",
+          "signature": "dd"
+        }
       ]
     },
     {
       "id": ".=.",
       "verbalizations": [
-        "is_equal_to",
-        "is_equal",
-        "do_agree_with",
-        "do_agree"
+        {
+          "id": "is_equal_to",
+          "signature": "dd"
+        },
+        {
+          "id": "is_equal",
+          "signature": "c"
+        },
+        {
+          "id": "do_agree_with",
+          "signature": "dd"
+        },
+        {
+          "id": "do_agree",
+          "signature": "c"
+        }
       ]
     },
     {
       "id": ".\\neq.",
       "verbalizations": [
-        "is_distinct"
+        {
+          "id": "is_distinct",
+          "signature": "c"
+        }
       ]
     },
     {
       "id": ".(.)",
       "verbalizations": [
-        "the_value_of_at"
+        {
+          "id": "the_value_of_at",
+          "signature": "ddd"
+        }
       ]
     },
     {
       "id": ".\\prec.",
       "verbalizations": [
-        "is_inductively_less_than"
+        {
+          "id": "is_inductively_less_than",
+          "signature": "dd"
+        }
       ]
     }
   ]

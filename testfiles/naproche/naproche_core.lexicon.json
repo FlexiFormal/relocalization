@@ -2,7 +2,7 @@
   "meta": {
     "name": "naproche_core",
     "date": "2026-11-18",
-    "language": "eng",
+    "language": "eng"
   },
   "words": [
     {
@@ -43,63 +43,54 @@
       "id": "a_mathematical_object",
       "verbalization_pattern": "mathematical:A object:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_object",
       "verbalization_pattern": "object:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_element",
       "verbalization_pattern": "element:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_class",
       "verbalization_pattern": "class:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_collection",
       "verbalization_pattern": "collection:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_set",
       "verbalization_pattern": "set:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_map",
       "verbalization_pattern": "map:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_function",
       "verbalization_pattern": "function:N",
       "gf_type": "N",
-      "signature": "d",
       "subject": 1
     },
     {
       "id": "a_element_of",
       "verbalization_pattern": "element:N of ?2",
       "gf_type": "N",
-      "signature": "dd",
       "subject": 1
     }
   ],
@@ -107,40 +98,67 @@
     {
       "id": "aObject(.)",
       "verbalizations": [
-        "a_mathematical_object:N",
-        "a_object",
-        "a_element"
+        {
+          "id": "a_mathematical_object:N",
+          "signature": "d"
+        },
+        {
+          "id": "a_object",
+          "signature": "d"
+        },
+        {
+          "id": "a_element",
+          "signature": "d"
+        }
       ]
     },
     {
       "id": "aClass(.)",
       "verbalizations": [
-        "a_class",
-        "a_collection"
+        {
+          "id": "a_class",
+          "signature": "d"
+        },
+        {
+          "id": "a_collection",
+          "signature": "d"
+        }
       ]
     },
     {
       "id": "aSet(.)",
       "verbalizations": [
-        "a_set"
+        {
+          "id": "a_set",
+          "signature": "d"
+        }
       ]
     },
     {
       "id": "aMap(.)",
       "verbalizations": [
-        "a_map"
+        {
+          "id": "a_map",
+          "signature": "d"
+        }
       ]
     },
     {
       "id": "aFunction(.)",
       "verbalizations": [
-        "a_function"
+        {
+          "id": "a_function",
+          "signature": "d"
+        }
       ]
     },
     {
       "id": "aElementOf(.,.)",
       "verbalizations": [
-        "a_element_of"
+        {
+          "id": "a_element_of",
+          "signature": "dd"
+        }
       ]
     }
   ]

@@ -18,7 +18,6 @@
       "id": "is_countable",
       "verbalization_pattern": "countable:A",
       "gf_type": "A",
-      "signature": "d",
       "subject": 1
     }
   ],
@@ -26,7 +25,10 @@
     {
       "id": "isCountable(.)",
       "verbalizations": [
-        "is_countable"
+        {
+          "id": "is_countable",
+          "signature": "d"
+        }
       ]
     }
   ]
