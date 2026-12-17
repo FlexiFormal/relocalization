@@ -314,7 +314,7 @@ class Lexicon:
             )
             words.append(word_json)
 
-        # Build `verbalizations` list
+        # Build the `verbalizations` list
         verbalizations = []
         for _, verbalization in self.verbalizations.items():
             verbalization_json = VerbalizationJson(
@@ -325,7 +325,7 @@ class Lexicon:
             )
             verbalizations.append(verbalization_json)
 
-        # Build `symbols` list
+        # Build the `symbols` list
         symbols = []
         for symbol_id, svr_list in self.symbol_to_verb.items():
             verbalizations_json = []
