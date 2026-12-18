@@ -45,7 +45,6 @@ class MetaJson(BaseModel):
     source: str | None = None
     language: str | None = None
     dependencies: list[str] | None = None
-    grammar: str | None = None
 
 class WordJson(BaseModel):
     """An element of the `words` list of a verbalization lexicon in the JSON format."""
@@ -122,8 +121,7 @@ def _test() -> None:
             'version': '2.0.1',
             'source': '$NAPROCHE_HOME/math/examples/cantor.ftl',
             'language': 'eng',
-            'dependencies': ['naproche_core'],
-            'grammar': 'Forthel'
+            'dependencies': ['naproche_core']
         },
         'words': [
             {

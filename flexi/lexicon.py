@@ -300,8 +300,7 @@ class Lexicon:
             version = None,
             source = None,
             language = self.lang.lower(),
-            dependencies = None,
-            grammar = None,
+            dependencies = None
         )
 
         # Build the `words` list
