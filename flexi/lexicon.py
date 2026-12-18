@@ -9,7 +9,7 @@ from lxml import etree
 from lxml.etree import _Element
 
 from flexi.parsing.magma import MAGMA_PATH
-from flexi.lexicon_json import LexiconJson, MetaJson, WordJson, VerbalizationJson, SymbolVerbalizationJson, SymbolJson
+from flexi.lexicon_json import LexiconJson, MetaJson, WordJson, VerbalizationJson, SymbolVerbalizationJson, SymbolJson, read_lexicon_json
 
 
 MAGMA_MAPPING: dict[str, tuple[str, str]] = {
@@ -351,10 +351,7 @@ class Lexicon:
             symbols = symbols
         )
 
-def compile_json_lexica(
-        lexica: list[Path],
-        name: str,
-):
+def compile_json_lexica(lexicon_jsons: list[LexiconJson], name: str, grammar: Literal['forthel', 'ftml']):
     """
     If successful, this should probably be refactored into separate functions etc.
     Also, we could mirror the json modularity in gf.
@@ -372,36 +369,43 @@ def compile_json_lexica(
     json_id_to_gf_id: dict[str, str] = {}
 
     def _get_lexicon(lang: str) -> Lexicon:
-        lang = {'en': 'Eng', 'de': 'Ger', 'fr': 'Fre'}[lang]
+        lang = lang.capitalize()
         if lang not in lexicon_by_lang:
             lexicon_by_lang[lang] = Lexicon(name, lang)
         return lexicon_by_lang[lang]
 
-    for path in lexica:
-        j = json.loads(path.read_text())
-        meta = j.get('meta', {})
-        default_lang = meta.get('language', 'en')
-        added_lexica.add(meta.get('name', path.stem))
-        for dep in meta.get('dependencies', []):
+    for lexicon_json in lexicon_jsons:
+        meta = lexicon_json.meta
+        default_language = "Eng" if meta.language is None else meta.language.capitalize()
+        added_lexica.add(meta.name)
+        dependencies = [] if meta.dependencies is None else meta.dependencies
+        words = [] if lexicon_json.words is None else lexicon_json.words
+        verbalizations = [] if lexicon_json.verbalizations is None else lexicon_json.verbalizations
+        symbols = [] if lexicon_json.symbols is None else lexicon_json.symbols
+
+        for dep in dependencies:
             required_lexica.add(dep)
 
-        for word in j.get('words', []):
-            _get_lexicon(word.get('language', default_lang)).add_word(
+        for word in words:
+            word_language = default_language if word.language is None else word.language.capitalize()
+            _get_lexicon(word_language).add_word(
                 WordRecord(
-                    gf_id=word['gf_id'],
-                    gf_def=word['gf_definition'],
-                    is_inferred=False,
+                    gf_id = word.gf_id,
+                    gf_def = word.gf_definition,
+                    is_inferred = False,
                 )
             )
 
-        for verbalization in j.get('verbalizations', []):
+        for verbalization in verbalizations:
+            verbalization_language = default_language if verbalization.language is None else verbalization.language.capitalize()
+            verbalization_id = verbalization.id
             vr = VerbalizationRecord.from_spec(
-                typ=verbalization.get('type', None),
-                spec_str=verbalization['pattern'],
-                subject_argument=verbalization.get('subject_argument', None),
+                typ = verbalization.gf_type,
+                spec_str = verbalization.verbalization_pattern,
+                subject_argument = verbalization.subject,
             )
-            _get_lexicon(verbalization.get('language', default_lang)).add_verbalization(vr)
-            json_id_to_gf_id[verbalization['id']] = vr.gf_id
+            _get_lexicon(verbalization_language).add_verbalization(vr)
+            json_id_to_gf_id[verbalization_id] = vr.gf_id
 
         # for symbol in j.get('symbols', []):
         #     for verb in symbol.get('verbalizations', []):
@@ -412,12 +416,13 @@ def compile_json_lexica(
         raise ValueError(f'Missing dependencies: {", ".join(sorted(missing_lexica))}')
 
     for lexicon in lexicon_by_lang.values():
-        lexicon.write_gf(mode='forthel')
+        lexicon.write_gf(mode = grammar)
 
 
 if __name__ == '__main__':
     import sys
-    if len(sys.argv) < 3:
-        print(f'Usage: {sys.argv[0]} <LexiconName> <lexicon1.json> [<lexicon2.json> ...]')
+    if len(sys.argv) < 4:
+        print(f'Usage: {sys.argv[0]} <LexiconName> <GrammarName> <lexicon1.json> [<lexicon2.json> ...]')
         sys.exit(1)
-    compile_json_lexica([Path(p) for p in sys.argv[2:]], name=sys.argv[1])
+    lexicon_jsons = [read_lexicon_json(Path(p)) for p in sys.argv[3:]]
+    compile_json_lexica(lexicon_jsons, name=sys.argv[1], grammar=sys.argv[2])
