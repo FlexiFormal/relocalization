@@ -322,6 +322,7 @@ class Lexicon:
                 verbalization_pattern = verbalization.spec_str,
                 gf_type = INVERSE_MAGMA_MAPPING[verbalization.typ],
                 subject = verbalization.subject_argument if isinstance(verbalization.subject_argument, int) else 1,
+                language = None
             )
             verbalizations.append(verbalization_json)
 
@@ -333,8 +334,7 @@ class Lexicon:
             for svr in svr_list:
                 verbalization_json = SymbolVerbalizationJson(
                     id = svr.verb_id,
-                    signature = svr.distributivity,
-                    language = None
+                    signature = svr.distributivity
                 )
                 verbalizations_json.append(verbalization_json)
 

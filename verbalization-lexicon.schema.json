@@ -170,38 +170,41 @@
           },
           "verbalizations": {
             "description": "Verbalizations of the symbol. Each entry's \"id\" field must match a \"verbalizations/id\" entry in this lexicon or in one of its dependencies.",
-            "type": "object",
-            "properties": {
-              "id": {
-                "description": "Verbalization ID.",
-                "type": "string",
-                "examples": [
-                  "divisible_by",
-                  "divides",
-                  "divisor_of"
-                ]
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Verbalization ID.",
+                  "type": "string",
+                  "examples": [
+                    "divisible_by",
+                    "divides",
+                    "divisor_of"
+                  ]
+                },
+                "signature": {
+                  "description": "Verbalization signature.",
+                  "type": "string",
+                  "examples": [
+                    "dd",
+                    "cd"
+                  ]
+                },
+                "language": {
+                  "description": "ISO 639:2023 Set 3 code of the language of the verbalization. If omitted, \"meta/language\" is used.",
+                  "type": "string",
+                  "examples": [
+                    "eng",
+                    "deu",
+                    "fra"
+                  ]
+                }
               },
-              "signature": {
-                "description": "Verbalization signature.",
-                "type": "string",
-                "examples": [
-                  "dd",
-                  "cd"
-                ]
-              }
-            },
-            "language": {
-              "description": "ISO 639:2023 Set 3 code of the language of the verbalization. If omitted, \"meta/language\" is used.",
-              "type": "string",
-              "examples": [
-                "eng",
-                "deu",
-                "fra"
+              "required": [
+                "id"
               ]
-            },
-            "required": [
-              "id"
-            ]
+            }
           }
         },
         "required": [

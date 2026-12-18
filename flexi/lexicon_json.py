@@ -65,6 +65,7 @@ class VerbalizationJson(BaseModel):
     verbalization_pattern: str
     gf_type: str
     subject: int
+    language: str | None = None
 
 class SymbolJson(BaseModel):
     """An element of the `symbols` list of a verbalization lexicon in the JSON format."""
@@ -81,7 +82,6 @@ class SymbolVerbalizationJson(BaseModel):
 
     id: str
     signature: str | None = None
-    language: str | None = None
 
 
 # Import and Export
@@ -142,13 +142,15 @@ def _test() -> None:
                 'id': 'surjection_from_to',
                 'verbalization_pattern': 'surjection:N from ?2 to ?3',
                 'gf_type': 'N',
-                'subject': 1
+                'subject': 1,
+                'language': 'eng'
             },
             {
                 'id': 'powerset_of',
                 'verbalization_pattern': 'powerset:N of ?2',
                 'gf_type': 'DefN',
-                'subject': 1
+                'subject': 1,
+                'language': 'eng'
             }
         ],
         'symbols': [
@@ -157,8 +159,7 @@ def _test() -> None:
                 'verbalization': [
                     {
                         'id': 'surjection_from_to',
-                        'signature': 'ddd',
-                        'language': 'eng'
+                        'signature': 'ddd'
                     }
                 ]
             },
@@ -167,8 +168,7 @@ def _test() -> None:
                 'verbalization': [
                     {
                         'id': 'powerset_of',
-                        'signature': 'dd',
-                        'language': 'eng'
+                        'signature': 'dd'
                     }
                 ]
             }
